@@ -50,6 +50,7 @@ On the same page, the skill also gave the empty screen a button, lined up three 
 | **Text and spacing** | Alignment and weight of long text, headline spacing, button padding, baselines, number columns |
 | **Color in context** | Text on colored panels, dark mode colors |
 | **Forms and actions** | Visible labels, buttons that say what happens, empty screens |
+| **Hard to use** | Fitts, Hick, Miller, Doherty, Postel and Jakob, each with what to look for |
 
 ## Install
 

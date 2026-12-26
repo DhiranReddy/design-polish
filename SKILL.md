@@ -146,6 +146,19 @@ td.amount, th.amount { text-align: end; font-variant-numeric: tabular-nums; }
 
 **27. Empty screens give a next step.** Say what will appear here and offer one button that starts it. "No results" after a search is a different case: offer to clear the filters.
 
+## When a screen looks fine but is hard to use
+
+These are not extra checks. Use them to explain a problem that people report, or that shows when you try the main task yourself. Report anything that needs a layout change instead of making it.
+
+| Law | What it says | What to look for |
+|---|---|---|
+| **Fitts** | Bigger, closer targets are faster to hit | The main action is small or far from where the hand is. The clickable area can be larger than the visible button, at least 44 px on touch |
+| **Hick** | More choices mean slower decisions | Several equal buttons. Make one primary, and move the rare ones into a menu |
+| **Miller** | People hold only a few things in mind at once | Long codes and forms with no groups. Split them into chunks. It is about memory, so it is not a reason to cap a visible menu at seven items |
+| **Doherty** | Past about 400 ms, waiting breaks the flow | Slow actions with no response. Show something at once, even if the result comes later |
+| **Postel** | Accept messy input, return clean output | A phone or card field that rejects spaces. Accept them, tidy the value, and show it formatted |
+| **Jakob** | People expect your site to work like the others they use | A moved cart, an unusual icon, a logo that does not lead home. Be original elsewhere |
+
 ## When checks conflict
 
 Accessibility comes first, then the project's design system, then visual polish. For example, if a brand gray fails contrast, flag it and propose the nearest shade that passes.

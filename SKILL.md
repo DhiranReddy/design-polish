@@ -1,6 +1,6 @@
 ---
 name: "design-polish"
-description: "Final polish pass on a website or web UI before publishing: 17 checks with fixes. Use for \"polish this\", \"looks vibe-coded\", \"make it look less AI\", or pre-launch review of any page or component."
+description: "Final polish pass on a website or web UI before publishing: 27 checks with fixes. Use for \"polish this\", \"looks vibe-coded\", \"make it look less AI\", or pre-launch review of any page or component."
 ---
 
 # Design polish
@@ -11,7 +11,7 @@ A last pass that removes the small faults that make a generated UI look unfinish
 
 1. **Find the design system first.** Look for tokens, a Tailwind theme, CSS variables and shared components. Every fix should reuse them. If there are none, derive a small set from the values already used most, rather than inventing a new look.
 2. **Look at the page rendered**, not only the code. If a browser is available, take screenshots at 320, 390, 768 and 1440 px wide. Several of these faults (stray edges, wrapped labels, sideways scroll) are hard to see in source. If you cannot render it, say so and mark visual checks as unverified.
-3. **Run all 17 checks.** Mark each one fixed, already fine, not applicable, or unverified.
+3. **Run all 27 checks.** Mark each one fixed, already fine, not applicable, or unverified.
 4. **Fix at the shared source.** One wrong button style belongs in the button component, not in ten pages.
 5. **Re-check** the same widths, tab through the page with a keyboard, and confirm nothing regressed.
 6. **Report** in the format at the end.
@@ -54,7 +54,7 @@ To locate the culprit, run this in the page:
 
 ### Color and depth
 
-**6. Neutrals share one hue.** Mixing cool grays with a warm background is a common giveaway of generated UI. Pick one hue for backgrounds, borders, muted text and shadows, and vary only lightness and a little chroma. This applies to neutrals, not to accent or status colors.
+**6. Neutrals share one hue.** Mixing cool grays with a warm background is a common giveaway of generated UI. Pick one hue for backgrounds, borders, muted text and shadows, and vary only lightness and a little chroma. This applies to neutrals, not to accent or status colors. Lighter and darker steps of an accent follow the same rule: keep the hue and change lightness. In charts, use such steps only for ordered data, because unrelated categories need colors people can tell apart.
 
 ```css
 :root { --h: 75; --bg: oklch(98% .008 var(--h)); --border: oklch(89% .012 var(--h)); --muted: oklch(48% .015 var(--h)); }
@@ -66,7 +66,11 @@ To locate the culprit, run this in the page:
 .fade { background: linear-gradient(to top, rgb(0 0 0 / .8), rgb(0 0 0 / .675) 25%, rgb(0 0 0 / .4) 50%, rgb(0 0 0 / .125) 75%, rgb(0 0 0 / 0)); }
 ```
 
-**8. Shadows on color are tinted.** Gray or black shadows look dirty on a colored background. Use a darker shade of that background's hue at low opacity.
+**8. Shadows on color are tinted.** Gray or black shadows look dirty on a colored background. Use a darker shade of that background's hue at low opacity. Everywhere, two soft layers look more real than one heavy one: a small close shadow for contact and a wide faint one for height.
+
+```css
+.card { box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .08); }
+```
 
 **9. The project's design system wins.** Replace stock greens, reds and blues with the project's own tokens. Keep the meaning (success, warning, error) and change only the shade. If a needed token is missing, add it to the system instead of hardcoding it.
 
@@ -107,6 +111,40 @@ Make sure the mark is not clipped at the screen edge on mobile.
 ### Sharing
 
 **17. Meta tags and a preview image.** Search results and group chats show these before anyone sees the page. Replace framework defaults such as "Create Next App". Set a title, description, favicon, canonical URL, `og:title`, `og:description`, `og:image` and `twitter:card`. Use an absolute URL for the image, about 1200 x 630 px, and confirm it loads. Use the framework's own metadata API if it has one. Ask for the live domain if it is unknown rather than guessing it.
+
+### Text and spacing
+
+**18. Long text is left-aligned and regular weight.** Centring suits a heading and a line or two below it. From about three lines, readers lose the start of each line. Keep body text at regular weight, so that bold still means something. In right-to-left languages, align to the start instead, which `text-align: start` handles.
+
+**19. Headlines are set tighter than body text.** Large type at body line height looks loose. Use about 1.1 for big headlines and about 1.5 for body. Check two-line headings in any language with accents or tall letters, so lines do not touch.
+
+**20. Space shows what belongs together.** Put clearly more space above a heading than below it, about twice as much, so it attaches to its own text. For a big number with a small caption, a gap close to the caption's text height is a good start.
+
+**21. Buttons and pills have room at the sides.** Horizontal padding is about twice the vertical, and the label takes up about half the button's height. The main button on a landing page can be larger than those inside the app, around 48 to 56 px high.
+
+**22. Mixed sizes share a baseline, and amounts line up.** A price and its "/ month" sit on one line, not centred against each other. In tables, right-align amounts with the same number of decimals, and right-align their column heading too.
+
+```css
+h1 { line-height: 1.1; }
+h2 { margin-block: 2em .75em; }
+.button { padding: 12px 24px; line-height: 1.5; }
+.price { display: flex; align-items: baseline; gap: .25em; }
+td.amount, th.amount { text-align: end; font-variant-numeric: tabular-nums; }
+```
+
+### Color in context
+
+**23. Text on a colored panel takes the panel's hue.** On a pale yellow notice, very dark brown looks calmer than black. Keep at least 4.5:1 contrast. Gray text on color is the common mistake: it looks faded and often fails.
+
+**24. Dark mode has its own colors.** Fully saturated colors glare on dark backgrounds. Lower the saturation, adjust lightness, and prefer a tinted panel with colored text to a solid bright block. Check contrast again, because light-mode pairs do not carry over.
+
+### Forms and actions
+
+**25. Every field has a visible label.** Placeholders vanish when typing starts, so people cannot check what they entered. Use a real `<label>` above the field, and keep the placeholder for an example, if one helps.
+
+**26. Buttons say what happens.** "Pay $48.00" beats "Submit". Use sentence case throughout, unless the brand has a written rule. Keep Delete well away from Save, give it a quieter style, and offer Undo or ask first.
+
+**27. Empty screens give a next step.** Say what will appear here and offer one button that starts it. "No results" after a search is a different case: offer to clear the filters.
 
 ## When checks conflict
 

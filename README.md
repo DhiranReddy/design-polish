@@ -13,7 +13,7 @@
 
 <p align="center">
   <img alt="Claude skill" src="https://img.shields.io/badge/Claude-Skill-D97757">
-  <img alt="Checks: 17" src="https://img.shields.io/badge/Checks-17-0a5c36">
+  <img alt="Checks: 27" src="https://img.shields.io/badge/Checks-27-0a5c36">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-000">
 </p>
 
@@ -21,7 +21,7 @@
 
 ## What it does
 
-Most generated pages fail on small things: a stray left edge, mixed grays, a button label that wraps on a phone. This skill has Claude look at the rendered page at four screen widths, run 17 checks, fix each fault at its shared source, and report what it could not verify. It refines a design. It does not redesign one.
+Most generated pages fail on small things: a stray left edge, mixed grays, a button label that wraps on a phone. This skill has Claude look at the rendered page at four screen widths, run 27 checks, fix each fault at its shared source, and report what it could not verify. It refines a design. It does not redesign one.
 
 > By **Dhiran Reddy**.
 
@@ -35,6 +35,9 @@ Most generated pages fail on small things: a stray left edge, mixed grays, a but
 | **Motion** | Smooth frame rate, overlapping items fading as a group |
 | **Accessibility** | Focus ring kept, urgency stated in words |
 | **Sharing** | Meta tags and a preview image |
+| **Text and spacing** | Alignment and weight of long text, headline spacing, button padding, baselines, number columns |
+| **Color in context** | Text on colored panels, dark mode colors |
+| **Forms and actions** | Visible labels, buttons that say what happens, empty screens |
 
 ## Install
 

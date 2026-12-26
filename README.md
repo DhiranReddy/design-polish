@@ -25,6 +25,18 @@ Most generated pages fail on small things: a stray left edge, mixed grays, a but
 
 > By **Dhiran Reddy**.
 
+## Before and after
+
+![A New poll form. Before: two grey boxes with no labels. After: the boxes are labelled Question and Options, with a hint below and a tinted choice.](examples/before-after.png)
+
+A real form from [WandrAI](https://wandrai.dhiranreddy.cyou), my travel planner, filled in with the same sample text.
+
+- **Labels stay visible.** Before, the hints vanished once you typed, so nothing said what each box was for.
+- **The rule is on screen.** "Add at least two" used to appear only as an error.
+- **The chosen option is clear.** Its tint was in the code, but the color did not exist in the theme, so it never showed.
+
+On the same page, the skill also gave the empty screen a button, lined up three uneven boxes, made the vote buttons larger and moved Delete away from the main action.
+
 ## What it covers
 
 | Area | Included |

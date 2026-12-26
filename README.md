@@ -1,0 +1,75 @@
+<h1 align="center">Design Polish</h1>
+
+<p align="center">
+  <b>A final polish pass that stops a generated website from looking generated.</b>
+</p>
+
+<p align="center">
+  <a href="SKILL.md"><b>Read the skill</b></a> ·
+  <a href="#install">Install</a> ·
+  <a href="#use-it">Use it</a> ·
+  <a href="https://dhiranreddy.cyou">Portfolio</a>
+</p>
+
+<p align="center">
+  <img alt="Claude skill" src="https://img.shields.io/badge/Claude-Skill-D97757">
+  <img alt="Checks: 17" src="https://img.shields.io/badge/Checks-17-0a5c36">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-000">
+</p>
+
+---
+
+## What it does
+
+Most generated pages fail on small things: a stray left edge, mixed grays, a button label that wraps on a phone. This skill has Claude look at the rendered page at four screen widths, run 17 checks, fix each fault at its shared source, and report what it could not verify. It refines a design. It does not redesign one.
+
+> By **Dhiran Reddy**.
+
+## What it covers
+
+| Area | Included |
+|---|---|
+| **Layout** | Alignment lines, one-line buttons, highlights, sideways scroll, `svh` screens |
+| **Color and depth** | One neutral hue, eased gradients, tinted shadows, your own design tokens |
+| **Type** | Readable weights, slashed zeros, hanging quote marks |
+| **Motion** | Smooth frame rate, overlapping items fading as a group |
+| **Accessibility** | Focus ring kept, urgency stated in words |
+| **Sharing** | Meta tags and a preview image |
+
+## Install
+
+**Claude Code, for all your projects**
+
+```bash
+git clone https://github.com/DhiranReddy/design-polish ~/.claude/skills/design-polish
+```
+
+**With the skills CLI**
+
+```bash
+npx skills add DhiranReddy/design-polish
+```
+
+**Claude app:** download this repo as a ZIP and upload it where you manage your skills.
+
+## Use it
+
+Ask in plain words:
+
+- "Polish this page before I publish it"
+- "This looks vibe-coded, fix it"
+- "Review the pricing page, but do not change anything"
+
+## Limits
+
+It cannot rescue a generic layout or weak copy. Visual checks need a browser; without one they are reported as unverified.
+
+## More skills
+
+[Production Ready](https://github.com/DhiranReddy/production-ready) ·
+[Site Legal Check](https://github.com/DhiranReddy/site-legal-check) ·
+[Premium Interactions](https://github.com/DhiranReddy/premium-interactions)
+
+## License
+
+[MIT](LICENSE) © 2026 Dhiran Reddy

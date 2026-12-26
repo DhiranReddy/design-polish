@@ -1,0 +1,124 @@
+---
+name: "design-polish"
+description: "Final polish pass on a website or web UI before publishing: 17 checks with fixes. Use for \"polish this\", \"looks vibe-coded\", \"make it look less AI\", or pre-launch review of any page or component."
+---
+
+# Design polish
+
+A last pass that removes the small faults that make a generated UI look unfinished. It refines an existing design. It does not redesign one: keep the layout, copy meaning and brand unless a check below requires a change.
+
+## Workflow
+
+1. **Find the design system first.** Look for tokens, a Tailwind theme, CSS variables and shared components. Every fix should reuse them. If there are none, derive a small set from the values already used most, rather than inventing a new look.
+2. **Look at the page rendered**, not only the code. If a browser is available, take screenshots at 320, 390, 768 and 1440 px wide. Several of these faults (stray edges, wrapped labels, sideways scroll) are hard to see in source. If you cannot render it, say so and mark visual checks as unverified.
+3. **Run all 17 checks.** Mark each one fixed, already fine, not applicable, or unverified.
+4. **Fix at the shared source.** One wrong button style belongs in the button component, not in ten pages.
+5. **Re-check** the same widths, tab through the page with a keyboard, and confirm nothing regressed.
+6. **Report** in the format at the end.
+
+If the user asked only for a review, report the findings and change nothing.
+
+## The checks
+
+### Layout
+
+**1. Few alignment lines.** Count the distinct left edges in each section. Icons, headings, body text and buttons should share as few as possible, because one stray edge reads as a mistake. Remove one-off margins and use a shared grid or padding token.
+
+**2. Button labels stay on one line.** Use `white-space: nowrap`, but nowrap alone can push a long label out of its container. Shorten the label first, then let the button group stack on narrow screens. Test at 320 px and with the longest translation, if the site has any.
+
+**3. Highlights extend past the text.** The active or hovered row's background should stick out beyond the label, while the label stays aligned with its neighbours. Give every row the same inline padding and offset it with an equal negative margin. Never add padding only to the active row, since that makes its text jump.
+
+```css
+.nav-item { padding-inline: 12px; margin-inline: -12px; border-radius: 8px; }
+.nav-item[aria-current="page"] { background: var(--surface-active); }
+```
+
+**4. Nothing scrolls sideways.** Find the element that overflows and fix that. Usual causes: long URLs, fixed widths, `100vw`, wide tables, and flex or grid children missing `min-width: 0`. Do not hide the symptom with `overflow-x: hidden` on the body: it cuts off content and can break sticky positioning. Wide tables and code blocks may scroll inside their own container.
+
+```css
+.prose { overflow-wrap: anywhere; }
+.flex-child { min-width: 0; }
+```
+
+To locate the culprit, run this in the page:
+
+```js
+[...document.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+```
+
+**5. Full-height screens use `svh`.** It is sized for the visible area with the browser bars showing, so the layout does not move when they hide. Keep a fallback, and use `min-height` so tall content can grow.
+
+```css
+.hero { min-height: 100vh; min-height: 100svh; }
+```
+
+### Color and depth
+
+**6. Neutrals share one hue.** Mixing cool grays with a warm background is a common giveaway of generated UI. Pick one hue for backgrounds, borders, muted text and shadows, and vary only lightness and a little chroma. This applies to neutrals, not to accent or status colors.
+
+```css
+:root { --h: 75; --bg: oklch(98% .008 var(--h)); --border: oklch(89% .012 var(--h)); --muted: oklch(48% .015 var(--h)); }
+```
+
+**7. Gradients are eased.** A two-stop fade leaves a visible line where it ends. Add in-between stops that follow a curve, especially for fades over photos. Then check that text on top still has enough contrast.
+
+```css
+.fade { background: linear-gradient(to top, rgb(0 0 0 / .8), rgb(0 0 0 / .675) 25%, rgb(0 0 0 / .4) 50%, rgb(0 0 0 / .125) 75%, rgb(0 0 0 / 0)); }
+```
+
+**8. Shadows on color are tinted.** Gray or black shadows look dirty on a colored background. Use a darker shade of that background's hue at low opacity.
+
+**9. The project's design system wins.** Replace stock greens, reds and blues with the project's own tokens. Keep the meaning (success, warning, error) and change only the shade. If a needed token is missing, add it to the system instead of hardcoding it.
+
+### Type
+
+**10. No thin weights on small text.** Below about 18 px use weight 400 or more. Thin strokes disappear on low-density screens and over images. Check contrast too: 4.5:1 for normal text.
+
+**11. Slashed zeros in codes.** For access codes, IDs, keys and code, so 0 and O cannot be confused. It only works if the font includes the feature, so confirm it visually, and switch to a mono font that has it if not.
+
+```css
+.code { font-variant-numeric: slashed-zero tabular-nums; }
+```
+
+**12. Quote marks hang outside the text.** In pull quotes, the first letter should line up with the lines below it. `hanging-punctuation` has limited browser support, so use a negative indent and tune it to the font.
+
+```css
+.pull-quote { text-indent: -0.45em; }
+```
+
+Make sure the mark is not clipped at the screen edge on mobile.
+
+### Motion
+
+**13. Animation stays smooth.** Treat 24 fps as the point of failure, not the target. Aim for 60. Animate `transform` and `opacity` instead of `width`, `height`, `top` or `box-shadow`. Check with CPU throttling when possible, and respect `prefers-reduced-motion`.
+
+**14. Overlapping items fade as one group.** For avatar stacks and layered cards, put the opacity on the parent. Fading each child separately shows the overlaps through one another.
+
+### Accessibility
+
+**15. Focus ring stays.** Never ship `outline: none` without a clear replacement. Keyboard users lose their place without it.
+
+```css
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+```
+
+**16. Urgency is stated in words.** Color alone fails for color-blind users. Pair it with text, and an icon or action when useful: "Past due" with a "Pay now" button, not just a red date. Use only states the data supports; do not invent urgency.
+
+### Sharing
+
+**17. Meta tags and a preview image.** Search results and group chats show these before anyone sees the page. Replace framework defaults such as "Create Next App". Set a title, description, favicon, canonical URL, `og:title`, `og:description`, `og:image` and `twitter:card`. Use an absolute URL for the image, about 1200 x 630 px, and confirm it loads. Use the framework's own metadata API if it has one. Ask for the live domain if it is unknown rather than guessing it.
+
+## When checks conflict
+
+Accessibility comes first, then the project's design system, then visual polish. For example, if a brand gray fails contrast, flag it and propose the nearest shade that passes.
+
+## Report
+
+Keep it short:
+
+- **Fixed:** check, what changed, file
+- **Needs your decision:** anything that affects brand, copy or missing assets
+- **Not verified:** anything that could not be rendered or tested
+- One line listing the checks that already passed or did not apply
+
+Do not claim the page is flawless. Say what was checked and how.

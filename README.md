@@ -46,6 +46,7 @@ On the same page, the skill also gave the empty screen a button, lined up three 
 | **Type** | Readable weights, slashed zeros, hanging quote marks |
 | **Motion** | Smooth frame rate, overlapping items fading as a group |
 | **Accessibility** | Focus ring kept, urgency stated in words |
+| **Usability** | 20 laws, such as Hick, Fitts and Tesler, to explain why a good-looking screen is hard to use |
 | **Sharing** | Meta tags and a preview image |
 | **Text and spacing** | Alignment and weight of long text, headline spacing, button padding, baselines, number columns |
 | **Color in context** | Text on colored panels, dark mode colors and layers |

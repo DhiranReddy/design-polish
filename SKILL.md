@@ -162,6 +162,21 @@ These are not extra checks. Use them to explain a problem that people report, or
 | **Doherty** | Past about 400 ms, waiting breaks the flow | Slow actions with no response. Show something at once, even if the result comes later |
 | **Postel** | Accept messy input, return clean output | A phone or card field that rejects spaces. Accept them, tidy the value, and show it formatted |
 | **Jakob** | People expect your site to work like the others they use | A moved cart, an unusual icon, a logo that does not lead home. Be original elsewhere |
+| **Tesler** | Some complexity cannot be removed, only moved | People working out what the system already knows: time zone, card type, city from postcode. Fill it in and let them change it |
+| **Occam** | Of two designs that do the job, take the simpler | Anything nobody would miss. Never cut labels, errors, prices or a way back to look clean |
+| **Progressive disclosure** | Show the basics first, the rest on request | Advanced settings open by default. Do not hide costs, limits or anything most people need |
+| **Recognition over recall** | Choosing is easier than remembering | A step that needs a code or a choice from an earlier screen. Show it again, and offer recent items |
+| **Visual hierarchy** | Size, weight and contrast set the reading order | Blur your eyes. If two things compete for first place, turn one down |
+| **Von Restorff** | The one that differs is remembered | Three highlighted plans or four badges. Highlight one thing per view, and never by color alone |
+| **Similarity** | Things that look the same seem to do the same | Links styled like plain text, or labels styled like buttons |
+| **Common region** | A shared box reads as one group | Boxes inside boxes. Try spacing first, and add a border only when it is not enough |
+| **Serial position** | The first and last items are remembered best | The key link lost in the middle of a menu. In a long list people search, use an order they can predict instead |
+| **Goal gradient** | People speed up as the end gets closer | Long tasks with no sense of progress. Show real steps, and never a faked head start |
+| **Peak-end** | People judge an experience by its strongest moment and its end | A bare "Success" after a purchase. Say what happens next. Fix the worst moment before decorating the best |
+| **Feedback** | Every action needs a visible answer | A tap that changes nothing on screen. Failures need one too, with a way forward |
+| **Aesthetic-usability** | Good-looking designs seem easier to use | Praise in place of evidence. Polish hides problems from testers too, so watch someone do the task |
+
+For proximity, see check 20. These laws pull against each other: hiding options helps Hick and hurts recognition. Name the one or two that explain the problem at hand. Do not run down the list or quote laws to justify a taste.
 
 ## When checks conflict
 

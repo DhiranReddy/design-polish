@@ -136,7 +136,11 @@ td.amount, th.amount { text-align: end; font-variant-numeric: tabular-nums; }
 
 **23. Text on a colored panel takes the panel's hue.** On a pale yellow notice, very dark brown looks calmer than black. Keep at least 4.5:1 contrast. Gray text on color is the common mistake: it looks faded and often fails.
 
-**24. Dark mode has its own colors.** Fully saturated colors glare on dark backgrounds. Lower the saturation, adjust lightness, and prefer a tinted panel with colored text to a solid bright block. Check contrast again, because light-mode pairs do not carry over.
+**24. Dark mode has its own colors.** Fully saturated colors glare on dark backgrounds. Lower the saturation, adjust lightness, and prefer a tinted panel with colored text to a solid bright block. Check contrast again, because light-mode pairs do not carry over. Show height with lightness: the page is darkest, cards are a step lighter, and pop-ups are lightest, because shadows hardly show on black. Three clear steps are enough, and a card must never be darker than the page behind it.
+
+```css
+[data-theme="dark"] { --page: oklch(15% .01 var(--h)); --card: oklch(21% .012 var(--h)); --popup: oklch(27% .014 var(--h)); }
+```
 
 ### Forms and actions
 

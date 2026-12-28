@@ -1,6 +1,6 @@
 ---
 name: "design-polish"
-description: "Final polish pass on a website or web UI before publishing: 27 checks with fixes. Use for \"polish this\", \"looks vibe-coded\", \"make it look less AI\", or pre-launch review of any page or component."
+description: "Final polish pass on a website or web UI before publishing: 33 checks with fixes. Use for \"polish this\", \"looks vibe-coded\", \"make it look less AI\", or pre-launch review of any page or component."
 ---
 
 # Design polish
@@ -11,7 +11,7 @@ A last pass that removes the small faults that make a generated UI look unfinish
 
 1. **Find the design system first.** Look for tokens, a Tailwind theme, CSS variables and shared components. Every fix should reuse them. If there are none, derive a small set from the values already used most, rather than inventing a new look.
 2. **Look at the page rendered**, not only the code. If a browser is available, take screenshots at 320, 390, 768 and 1440 px wide. Several of these faults (stray edges, wrapped labels, sideways scroll) are hard to see in source. If you cannot render it, say so and mark visual checks as unverified.
-3. **Run all 27 checks.** Mark each one fixed, already fine, not applicable, or unverified.
+3. **Run all 33 checks.** Mark each one fixed, already fine, not applicable, or unverified.
 4. **Fix at the shared source.** One wrong button style belongs in the button component, not in ten pages.
 5. **Re-check** the same widths, tab through the page with a keyboard, and confirm nothing regressed.
 6. **Report** in the format at the end.
@@ -54,7 +54,7 @@ To locate the culprit, run this in the page:
 
 ### Color and depth
 
-**6. Neutrals share one hue.** Mixing cool grays with a warm background is a common giveaway of generated UI. Pick one hue for backgrounds, borders, muted text and shadows, and vary only lightness and a little chroma. This applies to neutrals, not to accent or status colors. Lighter and darker steps of an accent follow the same rule: keep the hue and change lightness. In charts, use such steps only for ordered data, because unrelated categories need colors people can tell apart.
+**6. Neutrals share one hue.** Mixing cool grays with a warm background is a common giveaway of generated UI. Pick one hue for backgrounds, borders, muted text and shadows, and vary only lightness and a little chroma. This applies to neutrals, not to accent or status colors. Lighter and darker steps of an accent follow the same rule: keep the hue and change lightness. In charts, use such steps only for ordered data, because unrelated categories need colors people can tell apart. Build the steps in OKLCH rather than HSL: at the same HSL lightness, yellow looks far brighter than blue, so a set that matches on paper looks uneven.
 
 ```css
 :root { --h: 75; --bg: oklch(98% .008 var(--h)); --border: oklch(89% .012 var(--h)); --muted: oklch(48% .015 var(--h)); }
@@ -149,6 +149,36 @@ td.amount, th.amount { text-align: end; font-variant-numeric: tabular-nums; }
 **26. Buttons say what happens.** "Pay $48.00" beats "Submit". Use sentence case throughout, unless the brand has a written rule. Keep Delete well away from Save, give it a quieter style, and offer Undo or ask first.
 
 **27. Empty screens give a next step.** Say what will appear here and offer one button that starts it. "No results" after a search is a different case: offer to clear the filters.
+
+### Surfaces and images
+
+**28. Nested corners share a centre.** Inner radius = outer radius minus the gap between them. The same radius on both makes the gap thicker at the corners. If the gap is larger than the outer radius, use a small or square inner corner.
+
+**29. Borders on mixed backgrounds are see-through.** A solid gray line looks pasted on over color or a photo. Use a low-opacity dark line on pale surfaces, and a light one in dark mode and on strong colors, where a dark line vanishes. This is for decoration. The outline of an input or a checkbox still needs 3:1 contrast, so give it a stronger color.
+
+**30. Gradients between two hues stay clean.** Blue to orange turns gray in the middle, because the browser mixes them in sRGB. Adding `in oklch` keeps the color strong, but it travels through other hues, such as pink. If those do not belong to the brand, use `in oklab`, which is calmer, or choose a middle color yourself. Check text contrast along the whole width.
+
+**31. Icons match the weight of their label.** Compare the icon's line with the stems of the letters beside it. Regular text usually wants about 1.5 px at 20 px size, and semibold about 2 px. Use one icon family, because mixing them is where this usually breaks.
+
+**32. Scrolling rows fade at the edge.** A mask works on any background, unlike a painted gradient. It fades everything on the element, so put the background color on the parent. Pad the row by the width of the fade, so the first and last items are clear when the row reaches its ends. A fade only hints that there is more, so keep the row reachable by keyboard.
+
+**33. Product photos lose their white box.** On a light panel, `mix-blend-mode: multiply` hides a white background. It also tints the product slightly and turns it almost black on a dark panel, so switch it off there and keep a light tile behind the photo. Where the exact color matters, use a cut-out image instead.
+
+```css
+.card { --r: 20px; --gap: 8px; border-radius: var(--r); padding: var(--gap); border: 1px solid var(--hairline); }
+.card > img { border-radius: max(0px, calc(var(--r) - var(--gap))); }
+:root { --hairline: rgb(0 0 0 / .12); }
+[data-theme="dark"] { --hairline: rgb(255 255 255 / .14); }
+
+.warm { background: linear-gradient(90deg, #2563eb, #f59e0b); background: linear-gradient(90deg in oklch, #2563eb, #f59e0b); }
+
+.row { --fade: 32px; overflow-x: auto; padding-inline: var(--fade); scroll-padding-inline: var(--fade); mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+
+.product { background: #f1ede4; isolation: isolate; }
+.product img { mix-blend-mode: multiply; }
+```
+
+The border counts too: with a 1 px border, the space between the two curves is the gap plus 1 px, which is too small to see. With a thicker border, add it to the gap.
 
 ## When a screen looks fine but is hard to use
 
